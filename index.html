@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demiurge Studios | Crafting Intelligence. Architecting Tomorrow.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --quantum-green: #00ff41;
+            --quantum-blue: #00d4ff;
+            --quantum-purple: #b829ff;
+            --dark-matter: #0a0a0f;
+            --void-black: #000000;
+            --starlight: #ffffff;
+            --energy-orange: #ff6b35;
+            --plasma-pink: #ff006e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-matter);
+            color: var(--starlight);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .quantum-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(0, 255, 65, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(184, 41, 255, 0.05) 0%, transparent 70%),
+                var(--dark-matter);
+        }
+
+        .particle-network {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--quantum-green), var(--quantum-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--starlight);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--quantum-green);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--quantum-green);
+            text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--quantum-green), var(--quantum-blue));
+            color: var(--void-black);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 65, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 5% 4rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--quantum-green);
+            border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--quantum-green);
+            margin-bottom: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--starlight), var(--quantum-green), var(--quantum-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--quantum-green);
+            color: var(--quantum-green);
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-family: 'Orbitron', monospace;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: var(--quantum-green);
+            color: var(--void-black);
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(0, 255, 65, 0.05), transparent);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Orbitron', monospace;
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 1rem;
+            color: var(--starlight);
+        }
+
+        .section-header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--quantum-green), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--quantum-green);
+            box-shadow: 0 20px 40px rgba(0, 255, 65, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            color: var(--quantum-green);
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 5%;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--quantum-green);
+            transform: scale(1.05);
+            box-shadow: 0 0 60px rgba(0, 255, 65, 0.2);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--quantum-green);
+            color: var(--void-black);
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--quantum-green);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .tier-name {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--starlight);
+        }
+
+        .tier-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--quantum-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .billing-note {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: var(--quantum-green);
+            font-weight: bold;
+        }
+
+        /* Payment Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .payment-modal {
+            background: var(--dark-matter);
+            border: 1px solid var(--quantum-green);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 0 60px rgba(0, 255, 65, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--quantum-green);
+        }
+
+        .payment-modal h2 {
+            font-family: 'Orbitron', monospace;
+            margin-bottom: 1.5rem;
+            color: var(--quantum-green);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .payment-method:hover,
+        .payment-method.active {
+            border-color: var(--quantum-green);
+            background: rgba(0, 255, 65, 0.1);
+        }
+
+        .payment-method img {
+            height: 30px;
+            object-fit: contain;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: var(--starlight);
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--quantum-green);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .success-message {
+            color: var(--quantum-green);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            display: none;
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 255, 65, 0.1);
+            border-radius: 8px;
+            border: 1px solid var(--quantum-green);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(0, 255, 65, 0.2);
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--quantum-green), var(--quantum-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--quantum-green);
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(0, 255, 65, 0.3);
+            border-top-color: var(--quantum-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 1rem auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quantum-field"></div>
+    <canvas class="particle-network" id="particleNetwork"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">DEMIURGE</a>
+        <ul class="nav-links">
+            <li><a href="#products">Products</a></li>
+            <li><a href="#features">Technology</a></li>
+            <li><a href="#docs">Documentation</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <a href="#products" class="cta-button">Get Started</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">⚡ Now in Quantum Edition</div>
+            <h1>Crafting Intelligence.<br>Architecting Tomorrow.</h1>
+            <p>Demiurge Studios builds open-source AI systems that evolve beyond their creators. Quantum-inspired computation. Swarm intelligence. Technology that transcends.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="cta-button">Start Building</a>
+                <a href="#features" class="btn-secondary">Explore Technology</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Technology Stack</h2>
+            <p>Enterprise-grade infrastructure powered by quantum-inspired intelligence</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧠</div>
+                <h3>Sovereign AI</h3>
+                <p>Multi-capability autonomous agents with swarm intelligence and distributed micro-agents that collaborate to solve complex problems.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚛️</div>
+                <h3>Quantum Logic</h3>
+                <p>Probabilistic reasoning engines that embrace uncertainty, operating in superposition to find optimal solutions across probability spaces.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>Universal Auth</h3>
+                <p>Seamless authentication across email, mobile, and SSO. Passwordless magic links with cryptographic security and biometric integration.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3>Unified Billing</h3>
+                <p>Smart routing between Stripe and PayPal with automatic failover. Support for 135+ currencies and localized payment methods.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Legacy Bridge</h3>
+                <p>Reverse-engineer legacy systems and modernize them for the quantum era. AI-powered code archaeology and automated migration.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile First</h3>
+                <p>Native SDKs for iOS and Android with biometric authentication, push notifications, and offline capability.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-header">
+            <h2>Choose Your Path</h2>
+            <p>From open-source community to enterprise sovereignty</p>
+        </div>
+        <div class="pricing-grid">
+            <!-- Initiate Tier -->
+            <div class="pricing-card">
+                <h3 class="tier-name">Initiate</h3>
+                <p class="tier-description">Community Edition</p>
+                <div class="price">FREE</div>
+                <p class="billing-note">Open Source Forever</p>
+                <ul class="features-list">
+                    <li>Sovereign Verily Core</li>
+                    <li>Community Support</li>
+                    <li>Basic Documentation</li>
+                    <li>Public API Access</li>
+                    <li>Email Authentication</li>
+                    <li>Mobile Verification</li>
+                </ul>
+                <button class="btn-secondary" onclick="window.open('https://github.com/demiurgestudios','_blank')" style="width: 100%;">Download</button>
+            </div>
+
+            <!-- Architect Tier -->
+            <div class="pricing-card featured">
+                <h3 class="tier-name">Architect</h3>
+                <p class="tier-description">Professional Edition</p>
+                <div class="price">$49<span>/month</span></div>
+                <p class="billing-note">or $499/year (15% savings)</p>
+                <ul class="features-list">
+                    <li>Unlimited API Calls</li>
+                    <li>Priority Support</li>
+                    <li>Stripe + PayPal Integration</li>
+                    <li>Subscription Management</li>
+                    <li>Multi-Factor Auth</li>
+                    <li>Email Marketing Tools</li>
+                    <li>Beta Feature Access</li>
+                </ul>
+                <button class="cta-button subscribe-btn" data-tier="architect" data-price="49" style="width: 100%;">Subscribe Now</button>
+            </div>
+
+            <!-- Demiurge Tier -->
+            <div class="pricing-card">
+                <h3 class="tier-name">Demiurge</h3>
+                <p class="tier-description">Enterprise Edition</p>
+                <div class="price">$299<span>/month</span></div>
+                <p class="billing-note">or $2,999/year (17% savings)</p>
+                <ul class="features-list">
+                    <li>Unlimited Team Members</li>
+                    <li>Dedicated Account Manager</li>
+                    <li>White-Label Solutions</li>
+                    <li>Quantum AI Modules</li>
+                    <li>Swarm Agent Orchestration</li>
+                    <li>Legacy Integration Services</li>
+                    <li>99.9% Uptime SLA</li>
+                    <li>24/7 Priority Support</li>
+                </ul>
+                <button class="cta-button subscribe-btn" data-tier="demiurge" data-price="299" style="width: 100%;">Subscribe Now</button>
+            </div>
+
+            <!-- Sovereign Tier -->
+            <div class="pricing-card">
+                <h3 class="tier-name">Sovereign</h3>
+                <p class="tier-description">Strategic Partnership</p>
+                <div class="price">Custom</div>
+                <p class="billing-note">Starting at $5,000/month</p>
+                <ul class="features-list">
+                    <li>Dedicated Infrastructure</li>
+                    <li>Custom Sovereign Deployments</li>
+                    <li>Bespoke AI Development</li>
+                    <li>Full Source Licensing</li>
+                    <li>Embedded Engineering Team</li>
+                    <li>Joint Research Initiatives</li>
+                    <li>Strategic Consulting</li>
+                    <li>Patent Collaboration</li>
+                </ul>
+                <button class="btn-secondary" onclick="window.location.href='mailto:enterprise@demiurgestudios.io'" style="width: 100%;">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="payment-modal">
+            <button class="close-modal" onclick="closePaymentModal()">&times;</button>
+            <h2>Complete Your Subscription</h2>
+            <p style="margin-bottom: 1.5rem; color: rgba(255,255,255,0.7);">
+                Selected Plan: <strong id="selectedPlan" style="color: var(--quantum-green);"></strong>
+            </p>
+            
+            <div class="payment-methods">
+                <div class="payment-method active" data-method="stripe">
+                    <div style="font-weight: bold; color: var(--quantum-green);">💳 Stripe</div>
+                    <small style="color: rgba(255,255,255,0.5);">Credit Card</small>
+                </div>
+                <div class="payment-method" data-method="paypal">
+                    <div style="font-weight: bold; color: #0070ba;">🅿️ PayPal</div>
+                    <small style="color: rgba(255,255,255,0.5);">PayPal Account</small>
+                </div>
+            </div>
+
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div id="stripeFields">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19">
+                        <div class="error-message" id="cardError"></div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Expiry</label>
+                            <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label>CVC</label>
+                            <input type="text" id="cvc" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="paypalFields" style="display: none; text-align: center; padding: 2rem;">
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 1rem;">
+                        You will be redirected to PayPal to complete your subscription.
+                    </p>
+                </div>
+
+                <div class="spinner" id="paymentSpinner"></div>
+                <div class="success-message" id="successMessage"></div>
+                
+                <button type="submit" class="cta-button" id="submitBtn" style="width: 100%; margin-top: 1.5rem;">
+                    Pay $<span id="payAmount">0</span>/month
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">DEMIURGE</div>
+            <p class="footer-tagline">Crafting Intelligence. Architecting Tomorrow.</p>
+            <div class="footer-links">
+                <a href="#products">Products</a>
+                <a href="#docs">Documentation</a>
+                <a href="#about">About</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#terms">Terms</a>
+            </div>
+            <p class="copyright">
+                &copy; 2026 Demiurge Studios. Open Source. Quantum Inspired. Emergent by Design.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Particle Network Animation
+        const canvas = document.getElementById('particleNetwork');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const particles = [];
+        const particleCount = 50;
+        const connectionDistance = 150;
+
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                size: Math.random() * 2 + 1
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach((particle, i) => {
+                particle.x += particle.vx;
+                particle.y += particle.vy;
+                
+                if (particle.x < 0 || particle.x > canvas.width) particle.vx *= -1;
+                if (particle.y < 0 || particle.y > canvas.height) particle.vy *= -1;
+                
+                ctx.beginPath();
+                ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0, 255, 65, 0.5)';
+                ctx.fill();
+                
+                // Draw connections
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[j].x - particle.x;
+                    const dy = particles[j].y - particle.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < connectionDistance) {
+                        ctx.beginPath();
+                        ctx.moveTo(particle.x, particle.y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(0, 255, 65, ${0.2 * (1 - distance / connectionDistance)})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            });
+            
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Payment Modal Logic
+        let selectedTier = '';
+        let selectedPrice = 0;
+        let selectedMethod = 'stripe';
+
+        // Open modal
+        document.querySelectorAll('.subscribe-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                selectedTier = this.dataset.tier;
+                selectedPrice = this.dataset.price;
+                document.getElementById('selectedPlan').textContent = 
+                    selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1) + ' Plan';
+                document.getElementById('payAmount').textContent = selectedPrice;
+                document.getElementById('paymentModal').classList.add('active');
+            });
+        });
+
+        // Close modal
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+            document.getElementById('paymentForm').reset();
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('emailError').style.display = 'none';
+            document.getElementById('cardError').style.display = 'none';
+        }
+
+        // Payment method switching
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+                this.classList.add('active');
+                selectedMethod = this.dataset.method;
+                
+                if (selectedMethod === 'paypal') {
+                    document.getElementById('stripeFields').style.display = 'none';
+                    document.getElementById('paypalFields').style.display = 'block';
+                    document.getElementById('submitBtn').textContent = 'Continue to PayPal';
+                } else {
+                    document.getElementById('stripeFields').style.display = 'block';
+                    document.getElementById('paypalFields').style.display = 'none';
+                    document.getElementById('submitBtn').innerHTML = 
+                        `Pay $${selectedPrice}/month`;
+                }
+            });
+        });
+
+        // Card number formatting
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || '';
+            e.target.value = formattedValue;
+        });
+
+        // Expiry formatting
+        document.getElementById('expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        // Form submission
+        document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const submitBtn = document.getElementById('submitBtn');
+            const spinner = document.getElementById('paymentSpinner');
+            const successMsg = document.getElementById('successMessage');
+            
+            // Reset errors
+            document.getElementById('emailError').style.display = 'none';
+            document.getElementById('cardError').style.display = 'none';
+            
+            // Basic validation
+            if (!email || !email.includes('@')) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email';
+                document.getElementById('emailError').style.display = 'block';
+                return;
+            }
+            
+            // Show loading
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+            spinner.style.display = 'block';
+            
+            try {
+                // Call backend API
+                const response = await fetch('/api/subscribe', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        tier: selectedTier,
+                        price: selectedPrice,
+                        email: email,
+                        paymentMethod: selectedMethod,
+                        // Include card details if Stripe
+                        ...(selectedMethod === 'stripe' && {
+                            cardNumber: document.getElementById('cardNumber').value.replace(/\s/g, ''),
+                            expiry: document.getElementById('expiry').value,
+                            cvc: document.getElementById('cvc').value
+                        })
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Handle PayPal redirect
+                    if (selectedMethod === 'paypal' && data.approvalUrl) {
+                        window.location.href = data.approvalUrl;
+                        return;
+                    }
+                    
+                    // Show success for Stripe
+                    successMsg.textContent = '✓ Subscription successful! Check your email for confirmation.';
+                    successMsg.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        closePaymentModal();
+                    }, 3000);
+                } else {
+                    throw new Error(data.error || 'Payment failed');
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                document.getElementById('cardError').textContent = error.message;
+                document.getElementById('cardError').style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                spinner.style.display = 'none';
+            }
+        });
+
+        // Close modal on overlay click
+        document.getElementById('paymentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePaymentModal();
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
